@@ -52,7 +52,6 @@ local ROLES = {
     controlserver = { src = "controlserver/startup.lua",            dest = "main.lua", launcher = true },
     -- ScreenServer (monitor panels + touch + alarm banner; multi-instance)
     screenserver  = { src = "screenserver/startup.lua",           dest = "main.lua", launcher = true },
-    entrance    = { src = "client/entrance/startup.lua",    dest = "main.lua", launcher = true },
     meroom      = { src = "client/meroom/startup.lua", dest = "main.lua", launcher = true },
     hex1        = { src = "client/hex1/startup.lua",   dest = "main.lua", launcher = true },
     maschineroom = { src = "client/energyroom/startup.lua", dest = "main.lua", launcher = true },
@@ -70,11 +69,10 @@ local ROLES = {
 -- `remote list` (the CLIENT column shows the numeric computer id).
 local TARGETS = {
     [10] = "controlserver",    -- ControlServer: console + alarm (monitors are handled by a screenserver instance)
-    [12] = "control",        -- Control: separate door-keypad computer (door + its monitors)
-    [28] = "entrance",       -- Entrance room client
-    [27] = "meroom",      -- ME-Core room client
+    [48] = "control",        -- Control: separate door-keypad computer (door + its monitors)
+    [50] = "meroom",      -- ME-Core room client
     [25] = "maschineroom",   -- Maschine Room client
-    [24] = "distributor",    -- Distributor_1 room client
+    [45] = "distributor",    -- Distributor_1 room client
     [44] = "hex1",           -- Hex 1 room client
     [23] = "remote",         -- pocket computer (remote CLI)
 }

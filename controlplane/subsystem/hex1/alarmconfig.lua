@@ -9,7 +9,6 @@ return function(bunkerlib)
     -- Device groups. Rooms are regular rooms, special groups are NOT part of
     -- a room (corridor lamps, doors, ...). Each entry needs a unique `id`.
     bunkerlib.rooms = {
-        { id = "entrance", name = "Entrance" },
         { id = "me",       name = "ME-Core" },
         { id = "control",  name = "Control-Room" },
         { id = "maschine-room", name = "Maschine Room" },

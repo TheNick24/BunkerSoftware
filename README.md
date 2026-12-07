@@ -17,7 +17,6 @@ Custom operating system / control system for a bunker network in ComputerCraft.
 - `lib/alarmconfig.lua` - Shared static device lists (`rooms`, `aux`, `doors`, `alarmSirens`, `safetyDoors`, `lockableDoors`) used by control server + screen servers
 - `controlserver/startup.lua` - Control Server software (console + alarm + status cache, NO monitors) - multi-instance capable (backup consoles stay in sync)
 - `screenserver/startup.lua` - Screen Server software (monitor panels + touch + alarm banner) - multi-instance capable, per-instance panel selection via `/screenserver_panels.lua`
-- `client/entrance/startup.lua` - Room client (Entrance) - device control, rednet status
 - `client/meroom/startup.lua` - Room client (ME-Core) - device control, rednet status
 - `client/hex1/startup.lua` - Room client (Hex 1) - light on `redstone_relay_16`/back
 - `client/control/startup.lua` - Door keypad + client on the separate **Control** computer (door devices + keypad/inside monitors + Mekanism alarm siren on `redstone_relay_9`/back)
@@ -150,7 +149,7 @@ instance works from the same source.
      panels = {
        ["monitor_4"] = { title = "ROOM LIGHTS", action = "light",
                          header = "LIGHT", entries = {
-           { id = "entrance", name = "Entrance" },
+           { id = "me", name = "ME-Core" },
        } },
      },
      alarmButton = "monitor_14",   -- or false to disable
@@ -293,8 +292,8 @@ Every target pulls its own files over HTTP directly from GitHub - rednet is
 only used to *trigger* the refresh, the data never travels over wireless.
 
 1. **Bootstrap once per computer** with the room role:
-   `wget run <BASE_URL>/tools/install.lua client entrance`
-   (roles: `controlserver`, `screenserver`, `control`, `entrance`, `meroom`,
+   `wget run <BASE_URL>/tools/install.lua client meroom`
+   (roles: `controlserver`, `screenserver`, `control`, `meroom`,
    `hex1`, `distributor`, `maschineroom`). It installs the flat library bundle, the
    room's `main.lua`, a `receiver.lua`, a generated `startup.lua` launcher and
    an `update.lua`.
@@ -403,7 +402,7 @@ bootstraps from `GET /agentd.lua`, registers and then long-polls
 - `tools/build-releases.js` (`npm run build`) - builds the `subsystem` bundles
   from `tools/roles.json`; a deploy publishes `releases/<id>/` + `manifest.json`
 - `tools/install.lua` + `deploy/` - legacy MAMDANI bootstrap/deploy for the
-  CC network (roles: `controlserver`, `screenserver`, `control`, `entrance`,
+  CC network (roles: `controlserver`, `screenserver`, `control`,
   `meroom`, `hex1`, `distributor`, `maschineroom`)
 - `public/` - the operator web UI (device list, commands, release deploy)
 

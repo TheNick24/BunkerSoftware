@@ -16,7 +16,7 @@
 --   return {
 --     panels = {              -- full MONITOR_PANELS replacement, OR
 --       ["monitor_4"] = { title = "...", action = "light", header = "LIGHT",
---                         entries = { { id = "entrance", name = "Entrance" } } },
+--                         entries = { { id = "me", name = "ME-Core" } } },
 --     },
 --     only = { "monitor_4" }, -- OR: subset of the DEFAULT panels by name
 --     alarmButton = "monitor_14",  -- or false to disable
