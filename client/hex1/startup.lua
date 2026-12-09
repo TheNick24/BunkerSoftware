@@ -1,5 +1,5 @@
 -- ============================================
--- MAMDANI OS - CLIENT
+-- MAMDANI OS - CLIENT (Hex 1)
 -- Adjust config below, then copy as startup.lua
 -- to the room computer. Also copy bunkerlib.lua
 -- into the same folder.
@@ -16,19 +16,19 @@ package.path = fs.combine(dir, "?.lua") .. ";" .. package.path
 local bunkerlib = require("bunkerlib")
 
 -- ============ CONFIG (edit here!) ============
-local NAME           = "Entrance"
-local MODEM_SIDE     = "back"   -- e.g. "left"; nil = auto-detect
+local NAME           = "Hex 1"
+local MODEM_SIDE     = "back"   -- nil = auto-detect the wireless modem
 local UPDATE_INTERVAL = 5 -- status heartbeat (plain on/off goes out instantly)
 
 -- Every device this computer controls.
 -- `driver` selects HOW it is controlled:
 --   "relay"    -> through a redstone relay peripheral (`relay` + `side`)
 --   "redstone" -> directly on a computer redstone output (only `side`)
+--   "door"     -> door contact/link bridge (`peripheral` + `side`, inverted)
 -- `cmd` is the command it reacts to - must match the panel's `action`
 --   in the control room. `id` must match the control panel's entry.
 local DEVICES = {
-    { id = "entrance", cmd = "light", driver = "relay", relay = "redstone_relay_6", side = "right" },
-    -- { id = "door1", cmd = "light", driver = "redstone", side = "front" },
+    { id = "hex", cmd = "light", driver = "relay", relay = "redstone_relay_16", side = "back" },
 }
 
 -- ============ START ============
